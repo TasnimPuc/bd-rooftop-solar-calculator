@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>বাংলাদেশ রুফটপ সোলার ক্যালকুলেটর</title>
+  <meta name="description" content="Rooftop solar size, generation, bill savings and payback for every Bangladesh district (NASA POWER climatology + BD telescopic tariff).">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>☀️ রুফটপ সোলার ক্যালকুলেটর — বাংলাদেশ</h1>
+  <p class="muted">ছাদের মাপ ও মাসিক বিল দিন → কত kWp, কত ইউনিট, কত টাকা সাশ্রয়, কত বছরে খরচ উঠবে। সৌর-তথ্য: NASA POWER · বিল: বাংলাদেশের আবাসিক টেলিস্কোপিক ট্যারিফ।</p>
+</header>
+<main>
+  <form class="card form" id="f" onsubmit="return false">
+    <label>জেলা
+      <select id="district"></select>
+      <small id="climSrc"></small>
+    </label>
+    <div class="row">
+      <label>অক্ষাংশ<input id="lat" type="number" step="0.0001"></label>
+      <label>দ্রাঘিমাংশ<input id="lon" type="number" step="0.0001"></label>
+    </div>
+    <div class="row">
+      <label>ব্যবহারযোগ্য ছাদ (m²)<input id="area" type="number" min="0" value="20"></label>
+      <label>সিস্টেম (kWp)<input id="kwp" type="number" min="0" step="0.1"><small>ফাঁকা = ছাদ × 0.15</small></label>
+    </div>
+    <label>প্যানেলের ঢাল (°, দক্ষিণমুখী) <span id="tiltV"></span>
+      <input id="tilt" type="range" min="0" max="45" step="1"></label>
+    <label>গড় মাসিক ব্যবহার (ইউনিট)<input id="units" type="number" min="0" value="300">
+      <small>অথবা ১২ মাসের ইউনিট কমা দিয়ে দিন (জানু→ডিসে):</small>
+      <input id="units12" placeholder="200,210,280,350,...">
+    </label>
+    <label>দিনের বেলায় ব্যবহারের অংশ <span id="dayV"></span>
+      <input id="day" type="range" min="0.1" max="0.9" step="0.05" value="0.4"></label>
+    <label>বিলিং পদ্ধতি
+      <select id="mode">
+        <option value="net">নেট মিটারিং (উদ্বৃত্ত ইউনিট বিলে সমন্বয়)</option>
+        <option value="self">শুধু নিজের ব্যবহার (গ্রিডে রপ্তানি নেই)</option>
+      </select></label>
+    <details>
+      <summary>অনুমান (পরিবর্তনযোগ্য)</summary>
+      <div class="row">
+        <label>রপ্তানি মূল্য (৳/ইউনিট)<input id="exp" type="number" step="0.01"></label>
+        <label>খরচ (৳/kWp)<input id="cost" type="number" step="500"></label>
+        <label>Performance ratio<input id="pr" type="number" step="0.01" min="0.5" max="0.95"></label>
+        <label>অ্যালবেডো<input id="alb" type="number" step="0.05" min="0" max="0.8"></label>
+      </div>
+      <small id="assume" class="muted"></small>
+    </details>
+  </form>
+
+  <section class="out">
+    <div class="stats" id="stats"></div>
+    <div class="card"><h2>মাসিক উৎপাদন বনাম ব্যবহার (ইউনিট)</h2>
+      <div class="legend small"><span style="background:#edae49"></span>সোলার উৎপাদন<span style="background:#2f6fb0"></span>ব্যবহার</div>
+      <div id="chartGen"></div></div>
+    <div class="card"><h2>মাসিক বিল: আগে বনাম পরে (৳, ভ্যাটসহ)</h2>
+      <div class="legend small"><span style="background:#d1495b"></span>সোলার ছাড়া<span style="background:#00a07a"></span>সোলারসহ</div>
+      <div id="chartBill"></div></div>
+    <div class="card tablewrap"><h2>মাসভিত্তিক হিসাব</h2><table id="tbl"></table></div>
+    <p class="small muted" id="notes"></p>
+  </section>
+</main>
+<footer class="small muted">
+  মডেল: Klein (1977) মাসিক গড় দিন, Erbs et al. (1982) ডিফিউজ অংশ, Liu–Jordan আইসোট্রপিক আকাশ; তাপমাত্রা ক্ষতি −0.35%/°C।
+  বিলে শুধু এনার্জি চার্জ + ৫% ভ্যাট (ডিমান্ড চার্জ/মিটার ভাড়া নয়)। এটি প্রাক্কলন — চূড়ান্ত সিদ্ধান্তের আগে ইনস্টলার ও বিতরণ কোম্পানির সাথে মিলিয়ে নিন।
+  · জেলার স্থানাঙ্ক: <a href="https://github.com/nuhil/bangladesh-geocode">nuhil/bangladesh-geocode</a> (MIT)
+  · <a href="https://power.larc.nasa.gov/">NASA POWER</a>
+</footer>
+<script src="charts.js"></script>
+<script src="solar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

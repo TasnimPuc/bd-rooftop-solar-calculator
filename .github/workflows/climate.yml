@@ -1,0 +1,29 @@
+# Move this file to .github/workflows/climate.yml
+# Builds docs/data/climate.json (NASA POWER monthly climatology for all 64 districts).
+# Runs once on first push, again if the script/district list changes, or manually (Actions → climate → Run).
+name: climate
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["src/fetch_climate.py", "docs/data/districts_geo.json", ".github/workflows/climate.yml"]
+permissions:
+  contents: write
+concurrency: {group: climate, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+      - run: python -m src.fetch_climate --pause 1.5
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/climate.json
+          git diff --cached --quiet || git commit -m "data: NASA POWER district climatology"
+          git push

@@ -1,0 +1,36 @@
+:root { --bg:#f4f6f9; --card:#fff; --ink:#1b2230; --muted:#5f6878; --line:#e2e6ec; }
+@media (prefers-color-scheme: dark) { :root { --bg:#10141a; --card:#1a2029; --ink:#e7ebf1; --muted:#9aa3b2; --line:#2b323d; } }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.5 "Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+header { padding-top: 20px; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+h2 { margin: 0 0 10px; font-size: 16px; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.wide, .controls, .stats { grid-column: 1 / -1; }
+.controls { display: flex; gap: 22px; flex-wrap: wrap; align-items: end; }
+main { grid-template-columns: 340px 1fr; }
+.form label { display:flex; flex-direction:column; gap:3px; font-weight:600; font-size:13px; margin-bottom:10px; }
+.form .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.form small { font-weight:400; color:var(--muted); }
+select, input { padding:6px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; }
+input[type=range] { padding:0; }
+details summary { cursor:pointer; font-weight:600; margin:6px 0; }
+.out { display:grid; gap:14px; min-width:0; align-content:start; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+.stat b { display:block; font-size:22px; }
+.muted { color:var(--muted); } .small { font-size:13px; }
+.warn { color:#b5651d; }
+.legend span { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 4px 0 12px; }
+svg { width:100%; height:auto; color:var(--ink); }
+.tablewrap { overflow:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { text-align:right; padding:4px 7px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; }
+footer { padding-bottom:30px; } a { color:#2f6fb0; }
+@media (max-width:860px) { main { grid-template-columns:1fr; } }
+.form { align-self:start; }
+.form input:not([type=range]), .form select { width:100%; min-width:0; }
+.form input[type=range] { width:100%; }

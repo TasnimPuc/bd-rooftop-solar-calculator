@@ -1,0 +1,24 @@
+{
+  "name": "BD residential (LT-A), telescopic, energy charge only",
+  "effective": "2026-06",
+  "note": "Energy charge + VAT only. Demand charge and meter rent are not included. Edit this file when BERC changes the tariff.",
+  "vat": 0.05,
+  "lifeline": {"max_units": 50, "rate": 4.63},
+  "slabs": [
+    {"upto": 75,   "rate": 5.26},
+    {"upto": 200,  "rate": 8.50},
+    {"upto": 300,  "rate": 9.10},
+    {"upto": 400,  "rate": 9.62},
+    {"upto": 600,  "rate": 15.01},
+    {"upto": null, "rate": 17.35}
+  ],
+  "export": {
+    "rate": 10.50,
+    "note": "Net Metering Guidelines 2025 incentive: systems installed by 2027-02-28, paid until 2030-02-28.",
+    "valid_until": "2030-02-28"
+  },
+  "cost_per_kwp": {
+    "value": 40000,
+    "note": "Assumption (on-grid, no battery). Real 2026 household quotes ~Tk 35-42k/kWp; edit for your quote."
+  }
+}
