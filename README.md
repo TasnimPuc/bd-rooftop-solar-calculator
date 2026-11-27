@@ -1,5 +1,7 @@
 # bd-rooftop-solar-calculator
 
+![repo health](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TasnimPuc/bd-rooftop-solar-calculator/main/.github/health/badge.json)
+
 Rooftop solar calculator for all 64 districts of Bangladesh. It estimates system size, monthly generation, the bill under BD's telescopic residential tariff, net-metering credit and simple payback. The site is static (GitHub Pages) and the UI is in Bengali.
 
 **Live:** `https://<user>.github.io/bd-rooftop-solar-calculator/`
