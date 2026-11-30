@@ -2,7 +2,7 @@
   "metrics": {
     "repo": "TasnimPuc/bd-rooftop-solar-calculator",
     "url": "https://github.com/TasnimPuc/bd-rooftop-solar-calculator",
-    "generated": "2026-11-27T11:39Z",
+    "generated": "2026-11-30T04:37Z",
     "window_days": 90,
     "description": "Rooftop solar calculator for all 64 Bangladesh districts \u2014 kWp sizing, monthly generation (NASA POWER), telescopic-tariff bill, net-metering credit & payback.",
     "topics": [
@@ -24,10 +24,10 @@
     "stars": 0,
     "forks": 0,
     "created": "2026-11-27T09:47:57Z",
-    "pushed": "2026-11-27T11:30:22Z",
-    "days_since_push": 0.01,
-    "commits_window": 4,
-    "commits_year": 4,
+    "pushed": "2026-11-27T11:39:05Z",
+    "days_since_push": 2.71,
+    "commits_window": 5,
+    "commits_year": 5,
     "commits_capped": false,
     "authors_window": 1,
     "authors_year": 1,
@@ -58,7 +58,7 @@
     "median_issue_close_days": null,
     "median_pr_merge_days": null,
     "workflows": 4,
-    "ci_runs": 7,
+    "ci_runs": 9,
     "ci_success_rate": 1.0,
     "releases": 0,
     "last_release": null,
@@ -67,11 +67,11 @@
     "api_calls": 21
   },
   "health": {
-    "score": 52,
+    "score": 53,
     "grade": "D",
     "parts": {
       "activity": {
-        "score": 18.4,
+        "score": 19.0,
         "max": 25
       },
       "community": {
